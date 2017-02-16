@@ -1,10 +1,16 @@
 Welcome to the Erx Tool wiki!
 
 # Transport Configuration
+
+## Note: Medication History Requests and the SURESCRIPTS Network
+There seems to be some confusion with the ONC Certification process and those using the Surescripts Network in production and testing.  If you are on the Surescripts network, you WILL NOT use it to test messages for the ONC Certification Process. All ONC Certification messages should be sent directly to the NIST ePrescribing Test Tool.
+You may, however, retrieve the PBM unique ID (PBM UID) of the patient from the eligibility response – through Surescripts (the eligibility request (270) to go through Surescripts in order to determine the patient's PBM UID from the response (271), for use in the RXHREQ – and to determine which PBM to send it to).
+The RXHREQ message should then be sent directly to the NIST ePrescribing Tool and not thru the Surescripts Network.
+
 ## Authorization
 To send a message to the ERX tool, you need to have an account and to be logged in at the time you send a message. In your HTTP request, there must be an authorization header for which the value is “Basic (Base64Encoded)[username:password]”. To find the username and password, you can open the Transport Settings page. **The password needs to be under its encrypted form**. 
 
-For exemple if the username is Seube and the password is bdbd550aa069e504cad25235b4d38abd7a4c4e0c1da1efcaf3e56f566cbe52f9, you’d have to encode in base64 the string “Seube:bdbd550aa069e504cad25235b4d38abd7a4c4e0c1da1efcaf3e56f566cbe52f9” (using https://www.base64encode.org/ for example). The result of the encoding is “U2V1YmU6YmRiZDU1MGFhMDY5ZTUwNGNhZDI1MjM1YjRkMzhhYmQ3YTRjNGUwYzFkYTFlZmNhZjNlNTZmNTY2Y2JlNTJmOQ==”, so your header would be: 
+For example if the username is Seube and the password is bdbd550aa069e504cad25235b4d38abd7a4c4e0c1da1efcaf3e56f566cbe52f9, you’d have to encode in base64 the string “Seube:bdbd550aa069e504cad25235b4d38abd7a4c4e0c1da1efcaf3e56f566cbe52f9” (using https://www.base64encode.org/ for example). The result of the encoding is “U2V1YmU6YmRiZDU1MGFhMDY5ZTUwNGNhZDI1MjM1YjRkMzhhYmQ3YTRjNGUwYzFkYTFlZmNhZjNlNTZmNTY2Y2JlNTJmOQ==”, so your header would be: 
  
 > Authorization: Basic U2V1YmU6YmRiZDU1MGFhMDY5ZTUwNGNhZDI1MjM1YjRkMzhhYmQ3YTRjNGUwYzFkYTFlZmNhZjNlNTZmNTY2Y2JlNTJmOQ==
  
@@ -26,7 +32,7 @@ The UrlEncoded endpoint consumes application/x-www-form-urlencoded, so you need 
 > Content-type: application/x-www-form-urlencoded
 
 ## Message content
-Here is an exemple of a Newrx message as we're expecting to receive on the endpoint:
+Here is an example of a Newrx message as we're expecting to receive on the endpoint:
 ### REST EDI
 
 `UNA:+./*'`
@@ -257,10 +263,3 @@ Here is an exemple of a Newrx message as we're expecting to receive on the endpo
 `</Message>`
 
 Where the content of the EDIFACTMessage tag is the EDI message encoded in base 64.
-
-### UrlEncoded
-
-As it's a form, you'll need to set a "**request**" parameter with the content url encoded:
-
-UNA%1c%1d.+%1f%1eUIB%1dUNOA%1c0%1d%1d2903846691140567839541%1c%1cFIL%1d%1d%1dT00000000020141%1cZZZ%1cBHP8OQQDMF%1dS00000000000001%1cZZZ%1cRXHUB%1d20160825%1c231421%1d%1d1%1eUIH%1dSCRIPT%1c010%1c006%1cRXHREQ%1d530261b5e5814b38927cad7e1f66256e%1d%1d%1d20160825%1c231421%1ePVD%1dPC%1dHM00000QA1_0000010016%1c94%1fFJ1234563%1cDH%1f6150042888%1cHPI%1d%1d%1dJennings%1cFaith%1cM%1d%1dFaith+Jennings%1d5501+Dillard+Drive%1cCary%1cNC%1c27511%1ePTT%1d%1d19550108%1dADIRONDACK%1cSUSANNE%1cM%1dF%1d66498%1c94%1d2645+MULBERRY+LANE%1cTOLEDO%1cOH%1c43605%1eCOO%1d%1d%1d%1d%1d%1d%1d%1d%1d07%1c20160227%1c102%1f36%1c20160825%1c102%1d%1d%1d%1dY%1eUIT%1d530261b5e5814b38927cad7e1f66256e%1d5%1eUIZ%1d%1d1%1e
-
