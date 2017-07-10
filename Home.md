@@ -246,12 +246,12 @@ Here is an example of a Newrx message as we're expecting to receive on the endpo
 
 ### Surescript
 
-`<?xml version="1.0" encoding="utf-8"?>`
-`<Message xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="010" release="006" xmlns="http://www.ncpdp.org/schema/SCRIPT">`
-    `<Header>`
-        `<To Qualifier="P">1619967999</To>`
-        `<From Qualifier="D">3030000003</From>`
-        `<MessageID>78070437</MessageID>`
+`<?xml version="1.0" encoding="utf-8"?>`  
+`<Message xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="010" release="006" mlns="http://www.ncpdp.org/schema/SCRIPT">`  
+    `<Header>`  
+        `<To Qualifier="P">1619967999</To>`  
+        `<From Qualifier="D">3030000003</From>`  
+        `<MessageID>78070437</MessageID>`  
         `<SentTime>20161013'T'122918</SentTime>`
     `</Header>`
     `<Body>`
